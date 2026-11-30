@@ -1,0 +1,15 @@
+BUILD HYNELTOKEN ON GITHUB (NO LOCAL JAVA/GRADLE REQUIRED)
+
+1. Extract HynelToken-Source.zip.
+2. Create a GitHub repository and upload the contents of the HynelToken folder.
+   Keep the .github/workflows/build.yml file (enable viewing hidden files if needed).
+3. Open the repository's Actions tab.
+4. Select "Build HynelToken" and click "Run workflow" (or push to main/master).
+5. Wait for the workflow to finish successfully.
+6. Open the completed workflow run and download the artifact named HynelToken-1.0.0.
+7. The JAR will be inside the downloaded artifact ZIP. Put the JAR in the SMP server's plugins folder and restart the server.
+
+IMPORTANT:
+- This workflow attempts a Java 25 / Gradle build. It does not guarantee compatibility with Paper 26.3.
+- If the Paper API version `26.3.build.+` cannot be resolved, check the exact Paper API Maven version for the server build and update build.gradle.kts.
+- Test on a staging server and back up the server before installing on the live SMP.

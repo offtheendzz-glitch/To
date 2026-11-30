@@ -1,0 +1,19 @@
+name: HynelToken
+version: 1.1.0
+main: site.hynel.token.HynelToken
+api-version: '26.3'
+softdepend:
+  - Vault
+  - PlaceholderAPI
+author: Hynel Network
+description: PvP token rewards, gear shop and one-way Vault exchange for Hynel SMP.
+commands:
+  token:
+    description: HynelToken main command
+    usage: /token [balance|shop|exchange|top|admin]
+    aliases: [htoken]
+permissions:
+  hyneltoken.use:
+    default: true
+  hyneltoken.admin:
+    default: op

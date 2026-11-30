@@ -1,0 +1,115 @@
+# HynelToken Premium shop. Enchantments are real Minecraft enchantments.
+# Prices are examples; adjust to your SMP economy before release.
+items:
+  iron_pickaxe:
+    material: IRON_PICKAXE
+    amount: 1
+    price: 180
+    name: '&fIron Pickaxe'
+    lore: ['&7Cúp sắt cơ bản']
+  iron_pickaxe_eff3:
+    material: IRON_PICKAXE
+    amount: 1
+    price: 350
+    name: '&6Iron Pickaxe &eEfficiency III'
+    enchantments: {efficiency: 3, unbreaking: 2}
+    lore: ['&7Cúp phù phép']
+  diamond_pickaxe:
+    material: DIAMOND_PICKAXE
+    amount: 1
+    price: 650
+    name: '&bDiamond Pickaxe'
+    lore: ['&7Cúp kim cương']
+  diamond_pickaxe_fortune3:
+    material: DIAMOND_PICKAXE
+    amount: 1
+    price: 1400
+    name: '&bDiamond Pickaxe &6Fortune III'
+    enchantments: {efficiency: 4, unbreaking: 3, fortune: 3}
+    lore: ['&7Fortune III thật']
+  diamond_pickaxe_silk:
+    material: DIAMOND_PICKAXE
+    amount: 1
+    price: 1400
+    name: '&bDiamond Pickaxe &dSilk Touch'
+    enchantments: {efficiency: 4, unbreaking: 3, silk_touch: 1}
+    lore: ['&7Silk Touch thật']
+  netherite_pickaxe:
+    material: NETHERITE_PICKAXE
+    amount: 1
+    price: 1800
+    name: '&5Netherite Pickaxe'
+    lore: ['&7Cúp Netherite']
+  netherite_pickaxe_max:
+    material: NETHERITE_PICKAXE
+    amount: 1
+    price: 4200
+    name: '&6Netherite Pickaxe &ePremium'
+    enchantments: {efficiency: 5, unbreaking: 3, fortune: 3, mending: 1}
+    lore: ['&7Efficiency V', '&7Unbreaking III', '&7Fortune III', '&7Mending']
+  iron_helmet:
+    material: IRON_HELMET
+    amount: 1
+    price: 160
+    name: '&fIron Helmet'
+    lore: ['&7Iron Gear']
+  iron_chestplate:
+    material: IRON_CHESTPLATE
+    amount: 1
+    price: 260
+    name: '&fIron Chestplate'
+    lore: ['&7Iron Gear']
+  iron_leggings:
+    material: IRON_LEGGINGS
+    amount: 1
+    price: 220
+    name: '&fIron Leggings'
+    lore: ['&7Iron Gear']
+  iron_boots:
+    material: IRON_BOOTS
+    amount: 1
+    price: 150
+    name: '&fIron Boots'
+    lore: ['&7Iron Gear']
+  diamond_helmet:
+    material: DIAMOND_HELMET
+    amount: 1
+    price: 700
+    name: '&bDiamond Helmet'
+    lore: ['&7Diamond Gear']
+  diamond_chestplate:
+    material: DIAMOND_CHESTPLATE
+    amount: 1
+    price: 1100
+    name: '&bDiamond Chestplate'
+    lore: ['&7Diamond Gear']
+  diamond_leggings:
+    material: DIAMOND_LEGGINGS
+    amount: 1
+    price: 950
+    name: '&bDiamond Leggings'
+    lore: ['&7Diamond Gear']
+  diamond_boots:
+    material: DIAMOND_BOOTS
+    amount: 1
+    price: 650
+    name: '&bDiamond Boots'
+    lore: ['&7Diamond Gear']
+  diamond_sword:
+    material: DIAMOND_SWORD
+    amount: 1
+    price: 800
+    name: '&bDiamond Sword'
+    lore: ['&7Diamond Weapon']
+  netherite_chestplate:
+    material: NETHERITE_CHESTPLATE
+    amount: 1
+    price: 2400
+    name: '&5Netherite Chestplate'
+    lore: ['&7Netherite Gear']
+  netherite_sword:
+    material: NETHERITE_SWORD
+    amount: 1
+    price: 2100
+    name: '&5Netherite Sword'
+    lore: ['&7Netherite Weapon']

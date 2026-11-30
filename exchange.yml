@@ -1,0 +1,5 @@
+# One-way only: Token -> Vault money. There is deliberately no Vault -> Token command.
+enabled: true
+token-cost: 100
+vault-amount: 10000.0
+menu-title: '&8Token Exchange'

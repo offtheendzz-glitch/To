@@ -1,0 +1,19 @@
+settings:
+  # YAML storage is local to this SMP server. For multiple SMP backends,
+  # use a shared database before deploying to all backends.
+  storage: YAML
+  starting-balance: 0
+  top-size: 10
+
+kill-reward:
+  enabled: true
+  tokens: 10
+  # A player cannot earn another reward from the same victim during this period.
+  same-victim-cooldown-seconds: 300
+  daily-limit: 500
+  deny-worlds: []
+  # Optional: require the killer and victim to be in the same world.
+  same-world-only: true
+
+messages:
+  prefix: '&l 🌙 &f&lEND&5&lMC 🌙'
