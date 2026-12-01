@@ -3,7 +3,8 @@ name: Build ENDMC Token Premium
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -11,25 +12,51 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # Lấy source code
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      # Cài Java 25
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - uses: gradle/actions/setup-gradle@v4
+      # Cài Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
 
+      # Kiểm tra cấu trúc source
+      - name: Check Source
+        run: |
+          echo "=== PROJECT FILES ==="
+          ls -la
+          echo "=== JAVA SOURCE FILES ==="
+          find . -name "*.java"
+
+      # Build plugin
       - name: Build
         run: gradle clean build
 
+      # Kiểm tra JAR
       - name: Inspect JAR
         run: |
+          echo "=== JAR FILE ==="
           ls -lh build/libs/
-          jar tf build/libs/*.jar | grep -E 'plugin.yml|site/endmc/token/EndmcToken.class'
 
+          echo "=== JAR CONTENTS ==="
+          jar tf build/libs/*.jar
+
+          echo "=== CHECK MAIN CLASS ==="
+          jar tf build/libs/*.jar | grep 'site/endmc/token/EndmcToken.class'
+
+          echo "=== CHECK PLUGIN YAML ==="
+          jar tf build/libs/*.jar | grep 'plugin.yml'
+
+      # Lưu file JAR để tải xuống
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
