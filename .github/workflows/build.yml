@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -27,7 +28,7 @@ jobs:
       - name: Inspect JAR
         run: |
           ls -lh build/libs/
-          jar tf build/libs/*.jar | grep -E 'plugin.yml|site/hynel/token/HynelToken.class'
+          jar tf build/libs/*.jar | grep -E 'plugin.yml|site/endmc/token/EndmcToken.class'
 
       - name: Upload
         uses: actions/upload-artifact@v4
