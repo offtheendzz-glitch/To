@@ -2,7 +2,7 @@ name: ENDMC-Token-Premium
 version: 1.0.0
 main: site.hynel.token.HynelToken
 api-version: '26.3'
-softdepend: [Vault]
+softdepend: [Vault, PlaceholderAPI]
 author: ENDMC
 description: ENDMC Token Premium, PvP rewards, shop and Vault exchange.
 commands:
