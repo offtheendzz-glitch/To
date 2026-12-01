@@ -1,3 +1,4 @@
+
 plugins {
     java
 }
@@ -6,7 +7,9 @@ group = "site.hynel"
 version = "1.0.0"
 
 repositories {
-    maven("https://repo.papermc.io/repository/maven-public/")
+    maven {
+        url = uri("https://repo.papermc.io/repository/maven-public/")
+    }
 }
 
 dependencies {
@@ -20,4 +23,8 @@ java {
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release.set(25)
+}
+
+tasks.jar {
+    archiveBaseName.set("ENDMC-Token-Premium")
 }
