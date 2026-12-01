@@ -16,4 +16,4 @@ kill-reward:
   same-world-only: true
 
 messages:
-  prefix: '&l 🌙 &f&lEND&5&lMC 🌙'
+  prefix: '&l 🌙 &f&lEND&5&lMC 🌙 &8» &r'

@@ -1,1 +1,1 @@
-rootProject.name = "HynelToken"
+rootProject.name = "ENDMC-Token-Premium"

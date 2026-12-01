@@ -1,19 +1,17 @@
-name: HynelToken
-version: 1.1.0
+name: ENDMC-Token-Premium
+version: 1.0.0
 main: site.hynel.token.HynelToken
 api-version: '26.3'
-softdepend:
-  - Vault
-  - PlaceholderAPI
-author: Hynel Network
-description: PvP token rewards, gear shop and one-way Vault exchange for Hynel SMP.
+softdepend: [Vault]
+author: ENDMC
+description: ENDMC Token Premium, PvP rewards, shop and Vault exchange.
 commands:
   token:
-    description: HynelToken main command
+    description: ENDMC Token main command
     usage: /token [balance|shop|exchange|top|admin]
-    aliases: [htoken]
+    aliases: [endmctoken]
 permissions:
-  hyneltoken.use:
+  endmctoken.use:
     default: true
-  hyneltoken.admin:
+  endmctoken.admin:
     default: op
