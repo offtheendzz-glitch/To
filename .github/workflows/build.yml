@@ -1,0 +1,37 @@
+
+name: Build ENDMC Token Premium
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Build
+        run: gradle clean build
+
+      - name: Inspect JAR
+        run: |
+          ls -lh build/libs/
+          jar tf build/libs/*.jar | grep -E 'plugin.yml|site/hynel/token/HynelToken.class'
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENDMC-Token-Premium
+          path: build/libs/*.jar
+          if-no-files-found: error
