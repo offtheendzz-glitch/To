@@ -1,4 +1,3 @@
-
 name: Build ENDMC Token Premium
 
 on:
@@ -26,54 +25,52 @@ jobs:
         with:
           gradle-version: current
 
-      - name: Find Project
+      - name: Prepare Source
         shell: bash
         run: |
           set -e
 
-          PROJECT_FILE=$(find . -type f \( \
-            -name "build.gradle.kts" -o \
-            -name "build.gradle" \
-          \) -not -path "*/.gradle/*" -print -quit)
+          mkdir -p src/main/java/site/hynel/token
+          mkdir -p src/main/resources
 
-          if [ -z "$PROJECT_FILE" ]; then
-            echo "ERROR: Cannot find build.gradle or build.gradle.kts"
-            exit 1
-          fi
+          for file in ./*.java; do
+            if [ -f "$file" ]; then
+              mv "$file" src/main/java/site/hynel/token/
+            fi
+          done
 
-          PROJECT_DIR=$(dirname "$PROJECT_FILE")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          for file in ./*.yml; do
+            if [ -f "$file" ]; then
+              mv "$file" src/main/resources/
+            fi
+          done
 
-          echo "Project directory: $PROJECT_DIR"
-          echo "=== JAVA SOURCE ==="
-          find "$PROJECT_DIR/src/main/java" -type f -name "*.java"
+          echo "=== JAVA FILES ==="
+          find src/main/java -type f
 
-          echo "=== RESOURCES ==="
-          ls -la "$PROJECT_DIR/src/main/resources/"
+          echo "=== RESOURCE FILES ==="
+          find src/main/resources -type f
 
-          test -f "$PROJECT_DIR/src/main/java/site/hynel/token/HynelToken.java"
-          test -f "$PROJECT_DIR/src/main/resources/plugin.yml"
+          test -f src/main/java/site/hynel/token/HynelToken.java
+          test -f src/main/resources/plugin.yml
 
       - name: Build Plugin
-        shell: bash
-        run: |
-          set -e
-          gradle -p "$PROJECT_DIR" clean build
+        run: gradle clean build
 
       - name: Inspect JAR
         shell: bash
         run: |
           set -e
 
-          echo "=== JAR FILES ==="
-          ls -lh "$PROJECT_DIR/build/libs/"
-
-          JAR_FILE=$(find "$PROJECT_DIR/build/libs" -maxdepth 1 -name "*.jar" -type f | head -n 1)
+          JAR_FILE=$(find build/libs -maxdepth 1 -name "*.jar" -type f | head -n 1)
 
           if [ -z "$JAR_FILE" ]; then
             echo "ERROR: JAR not found"
             exit 1
           fi
+
+          echo "=== JAR SIZE ==="
+          ls -lh "$JAR_FILE"
 
           echo "=== JAR CONTENTS ==="
           jar tf "$JAR_FILE"
@@ -84,12 +81,9 @@ jobs:
           echo "=== CHECK PLUGIN YAML ==="
           jar tf "$JAR_FILE" | grep -Fx "plugin.yml"
 
-          echo "=== JAR SIZE ==="
-          ls -lh "$JAR_FILE"
-
       - name: Upload Plugin
         uses: actions/upload-artifact@v4
         with:
           name: ENDMC-Token-Premium
-          path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: error
