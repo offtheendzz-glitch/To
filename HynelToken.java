@@ -54,7 +54,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
     private LocalDate rewardDate = LocalDate.now();
 
     private final Map<UUID, Map<Integer, String>> shopSlots = new HashMap<>();
-
     private final Map<UUID, String> openCategories = new HashMap<>();
 
     @Override
@@ -75,6 +74,21 @@ public final class HynelToken extends JavaPlugin implements Listener {
         loadRewardState();
 
         Bukkit.getPluginManager().registerEvents(this, this);
+
+        // PlaceholderAPI Integration
+        if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
+
+            HynelTokenExpansion expansion = new HynelTokenExpansion(this);
+
+            if (expansion.register()) {
+                getLogger().info("HynelToken PlaceholderAPI registered!");
+            } else {
+                getLogger().warning("HynelToken PlaceholderAPI registration failed!");
+            }
+
+        } else {
+            getLogger().warning("PlaceholderAPI not found! Token placeholders disabled.");
+        }
 
         getLogger().info("ENDMC Token Premium enabled!");
     }
@@ -120,12 +134,10 @@ public final class HynelToken extends JavaPlugin implements Listener {
     }
 
     private String color(String text) {
-
         return text == null ? "" : text.replace('&', '§');
     }
 
     private Component component(String text) {
-
         return LEGACY.deserialize(text == null ? "" : text);
     }
 
@@ -194,7 +206,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
     }
 
     private void addTokens(UUID id, double amount) {
-
         setBalance(id, balance(id) + amount);
     }
 
@@ -285,7 +296,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (!getConfig().getBoolean("kill-reward.enabled", true)) return;
 
         Player victim = event.getEntity();
-
         Player killer = victim.getKiller();
 
         if (killer == null) return;
@@ -301,11 +311,9 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (!LocalDate.now().equals(rewardDate)) {
 
             dailyEarned.clear();
-
             rewardDate = LocalDate.now();
 
             data.set("reward-state.daily-date", rewardDate.toString());
-
             data.set("reward-state.daily-earned", null);
         }
 
@@ -346,7 +354,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (reward <= 0) return;
 
         victimCooldowns.put(pairId, now);
-
         dailyEarned.put(killer.getUniqueId(), earned + reward);
 
         data.set("reward-state.daily-date", rewardDate.toString());
@@ -401,7 +408,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
     ) {
 
         ItemStack stack = new ItemStack(material);
-
         ItemMeta meta = stack.getItemMeta();
 
         meta.displayName(component(name));
@@ -413,7 +419,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         }
 
         meta.lore(lore);
-
         stack.setItemMeta(meta);
 
         return stack;
@@ -498,7 +503,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         );
 
         player.openInventory(inv);
-
         play(player, Sound.UI_BUTTON_CLICK, 0.7f, 1.15f);
     }
 
@@ -546,7 +550,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
                 if (material == null) continue;
 
                 ItemStack stack = createShopItem(item, material);
-
                 ItemMeta meta = stack.getItemMeta();
 
                 meta.displayName(
@@ -572,11 +575,9 @@ public final class HynelToken extends JavaPlugin implements Listener {
                 lore.add(component("&eNhấn để mua"));
 
                 meta.lore(lore);
-
                 stack.setItemMeta(meta);
 
                 inv.setItem(slot, stack);
-
                 slots.put(slot, id);
 
                 slot++;
@@ -601,11 +602,9 @@ public final class HynelToken extends JavaPlugin implements Listener {
         );
 
         shopSlots.put(player.getUniqueId(), slots);
-
         openCategories.put(player.getUniqueId(), category);
 
         player.openInventory(inv);
-
         play(player, Sound.UI_BUTTON_CLICK, 0.7f, 1.25f);
     }
 
@@ -629,7 +628,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         Component title = event.getView().title();
 
         boolean main = title.equals(component(MAIN_TITLE));
-
         boolean shopMenu = title.equals(component(SHOP_TITLE));
 
         if (!main && !shopMenu) return;
@@ -648,11 +646,8 @@ public final class HynelToken extends JavaPlugin implements Listener {
             switch (rawSlot) {
 
                 case 11 -> openShop(player, "tools");
-
                 case 13 -> openShop(player, "special");
-
                 case 15 -> openShop(player, "gear");
-
                 case 18 -> exchange(player);
 
                 case 22 -> {
@@ -726,7 +721,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (player.getInventory().firstEmpty() == -1) {
 
             player.sendMessage(msg("not-enough-space"));
-
             return;
         }
 
@@ -801,11 +795,8 @@ public final class HynelToken extends JavaPlugin implements Listener {
                     int level = enchants.getInt(key, 1);
 
                     if (enchantment != null && level > 0) {
-
                         meta.addEnchant(enchantment, level, true);
-
                     } else {
-
                         getLogger().warning(
                                 "Unknown enchantment: " + key
                         );
@@ -830,12 +821,10 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (!ex.getBoolean("enabled", true)) {
 
             player.sendMessage(msg("exchange-disabled"));
-
             return true;
         }
 
         double cost = ex.getDouble("token-cost", 100);
-
         double money = ex.getDouble("vault-amount", 10000);
 
         if (!Double.isFinite(cost)
@@ -844,14 +833,12 @@ public final class HynelToken extends JavaPlugin implements Listener {
                 || money <= 0) {
 
             player.sendMessage(msg("exchange-disabled"));
-
             return true;
         }
 
         if (balance(player.getUniqueId()) < cost) {
 
             player.sendMessage(msg("not-enough-token"));
-
             return true;
         }
 
@@ -869,7 +856,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (registration == null) {
 
                 player.sendMessage(msg("vault-unavailable"));
-
                 return true;
             }
 
@@ -892,7 +878,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (!success) {
 
                 player.sendMessage(msg("vault-unavailable"));
-
                 return true;
             }
 
@@ -992,12 +977,10 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (!sender.hasPermission("endmctoken.admin")) {
 
                 sender.sendMessage(msg("no-permission"));
-
                 return true;
             }
 
             reloadConfig();
-
             sender.sendMessage(msg("reloaded"));
 
             return true;
@@ -1008,12 +991,10 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (!(sender instanceof Player player)) {
 
                 sender.sendMessage(msg("player-only"));
-
                 return true;
             }
 
             openMainMenu(player);
-
             return true;
         }
 
@@ -1022,7 +1003,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (!(sender instanceof Player player)) {
 
                 sender.sendMessage(msg("player-only"));
-
                 return true;
             }
 
@@ -1032,7 +1012,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
         if (sub.equals("top")) {
 
             showTop(sender);
-
             return true;
         }
 
@@ -1041,7 +1020,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
             if (!sender.hasPermission("endmctoken.admin")) {
 
                 sender.sendMessage(msg("no-permission"));
-
                 return true;
             }
 
@@ -1053,7 +1031,6 @@ public final class HynelToken extends JavaPlugin implements Listener {
                 data = YamlConfiguration.loadConfiguration(dataFile);
 
                 sender.sendMessage(msg("reloaded"));
-
                 return true;
             }
 
@@ -1078,14 +1055,12 @@ public final class HynelToken extends JavaPlugin implements Listener {
             } catch (NumberFormatException exception) {
 
                 sender.sendMessage("§cSố lượng không hợp lệ.");
-
                 return true;
             }
 
             if (!Double.isFinite(amount) || amount < 0) {
 
                 sender.sendMessage("§cSố lượng không hợp lệ.");
-
                 return true;
             }
 
@@ -1197,4 +1172,4 @@ public final class HynelToken extends JavaPlugin implements Listener {
                 new File(getDataFolder(), "messages.yml")
         ).getString(key, "&c" + key);
     }
-}
+                                                 }
